@@ -1,0 +1,9 @@
+# Install the CARLA Python API matching your simulator separately.
+numpy>=1.23,<2
+opencv-python>=4.7,<4.12
+Pillow
+matplotlib
+torch>=2
+gym==0.26.2
+stable-baselines3>=2,<3
+shimmy>=2,<3
