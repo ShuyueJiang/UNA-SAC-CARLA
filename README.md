@@ -2,6 +2,31 @@
 
 在 CARLA 的 Town05 地图中训练车辆保持车道。项目提供两套独立实验，分别使用自定义的混合高斯策略 SAC 和 Stable-Baselines3 的 PPO。
 
+## 相关论文
+
+[**UNA-SAC: An Uncertainty-Aware Nonlinear Arbitration Method for Human–AI Shared Control**](https://doi.org/10.1109/TAI.2026.3652904)<br>
+Shuyue Jiang, Yun-Bo Zhao, Yu Kang, Fei Xie, and Yun-Sheng Zhao<br>
+*IEEE Transactions on Artificial Intelligence*, 7(7), 3990–4003, 2026
+
+当驾驶员和 AI 给出不同的转向或油门指令时，车辆应该听谁的？论文提出的 UNA-SAC 估计双方动作对应的回报不确定性，再通过非线性仲裁融合控制指令。
+
+![UNA-SAC 框架图，展示 AI 策略、人类策略、回报矩估计与非线性仲裁之间的关系](docs/images/una-sac.png)
+
+*论文图 2 · UNA-SAC 的人机共享控制框架。*
+
+本仓库提供混合高斯 SAC 和 PPO 的车道保持实验。论文中的回报矩网络、人类策略自适应与非线性仲裁模块未包含在当前版本中。
+
+<details>
+<summary>查看论文中的直道与弯道驾驶任务</summary>
+
+<img src="docs/images/driving-tasks.png" width="620" alt="直道和弯道的俯视图与驾驶员视角，下方为方向盘、踏板和模拟器屏幕">
+
+*论文图 3 · 上排为直道任务，下排为弯道任务。左侧展示行驶路线，右侧展示驾驶员视角。*
+
+</details>
+
+## 实验入口
+
 | 入口 | 默认实验 | 主要输出 |
 | --- | --- | --- |
 | `train_sac.py` | 5 个高斯分量，训练 30 万步，每 1 万步保存一次检查点 | `sac_mixture_checkpoints/`、`carla_sac_mixture_final.pth` |
